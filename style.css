@@ -472,15 +472,6 @@ h3,
 }
 
 
-.btn-principal:hover,
-.btn-whatsapp:hover {
-
-    transform: translateY(-3px);
-
-}
-
-
-
 /* =========================================================
    INDICADORES
 ========================================================= */
@@ -567,6 +558,82 @@ h3,
     font-size: 25px;
 
     flex-shrink: 0;
+}
+
+
+/* CARROSSEL CONTÍNUO (mobile) — oculto por padrão, a grade cuida do tablet/desktop */
+
+.beneficios-marquee {
+    display: none;
+}
+
+.beneficios-duplicado {
+    display: contents;
+}
+
+
+@media (max-width: 767px) {
+
+    .beneficios {
+        padding: 30px 0;
+    }
+
+    .beneficios-grade {
+        display: none;
+    }
+
+    .beneficios-marquee {
+        display: block;
+
+        overflow: hidden;
+
+        -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    }
+
+    .beneficios-track {
+        display: flex;
+        align-items: center;
+
+        gap: 34px;
+
+        width: max-content;
+
+        animation: beneficios-scroll 26s linear infinite;
+    }
+
+    .beneficio-mini {
+        display: flex;
+        align-items: center;
+
+        gap: 8px;
+
+        white-space: nowrap;
+
+        color: #183d21;
+
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .beneficio-mini .material-symbols-outlined {
+        font-size: 20px;
+        color: #c89b6d;
+    }
+
+}
+
+
+@keyframes beneficios-scroll {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+
 }
 
 
@@ -689,16 +756,6 @@ h3,
    PACOTES
 ========================================================= */
 
-.pacotes {
-
-    padding: 80px 0;
-
-    background: var(--verde);
-
-    color: white;
-}
-
-
 .secao-titulo-clara h2 {
 
     color: white;
@@ -710,186 +767,6 @@ h3,
     background: rgba(255,255,255,.10);
 
     color: var(--dourado);
-}
-
-
-.pacote {
-
-    position: relative;
-
-    height: 100%;
-
-    padding: 28px;
-
-    border-radius: 28px;
-
-    border: 1px solid rgba(255,255,255,.18);
-
-    background: rgba(255,255,255,.06);
-
-    transition: .3s;
-}
-
-
-.pacote:hover {
-
-    transform: translateY(-6px);
-
-    background: rgba(255,255,255,.09);
-}
-
-
-.pacote.destaque {
-
-    border: 2px solid var(--dourado);
-}
-
-
-.popular {
-
-    position: absolute;
-
-    top: 20px;
-
-    right: 20px;
-
-    padding: 7px 13px;
-
-    border-radius: 50px;
-
-    background: var(--dourado);
-
-    color: #252018;
-
-    font-size: 11px;
-
-    font-weight: 700;
-}
-
-
-.pacote-tipo {
-
-    display: block;
-
-    color: var(--dourado);
-
-    font-size: 13px;
-
-    font-weight: 600;
-
-    margin-bottom: 8px;
-}
-
-
-.preco {
-
-    display: flex;
-
-    align-items: baseline;
-
-    gap: 5px;
-
-    margin-bottom: 22px;
-}
-
-
-.preco strong {
-
-    font-family: "Playfair Display", serif;
-
-    font-size: 44px;
-
-    color: white;
-}
-
-
-.preco span {
-
-    color: rgba(255,255,255,.7);
-
-    font-size: 14px;
-}
-
-
-.pacote ul {
-
-    list-style: none;
-
-    padding: 0;
-
-    margin: 0 0 25px;
-}
-
-
-.pacote li {
-
-    position: relative;
-
-    padding-left: 24px;
-
-    margin-bottom: 12px;
-
-    color: rgba(255,255,255,.9);
-
-    font-size: 14px;
-}
-
-
-.pacote li::before {
-
-    content: "✓";
-
-    position: absolute;
-
-    left: 0;
-
-    color: #21df7b;
-
-    font-weight: 700;
-}
-
-
-.btn-pacote {
-
-    width: 100%;
-
-    min-height: 55px;
-
-    border-radius: 16px;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    background: rgba(255,255,255,.10);
-
-    border: 1px solid rgba(255,255,255,.25);
-
-    color: white;
-
-    font-weight: 700;
-
-    transition: .3s;
-}
-
-
-.btn-pacote:hover {
-
-    background: white;
-
-    color: var(--verde);
-}
-
-
-.btn-pacote-destaque {
-
-    background: var(--dourado);
-
-    color: #1e291f;
-
-    border-color: var(--dourado);
 }
 
 
@@ -1207,14 +1084,6 @@ h3,
 }
 
 
-.rede:hover {
-
-    background: var(--verde);
-
-    color: white;
-
-    transform: translateY(-3px);
-}
 
 
 
@@ -1459,15 +1328,6 @@ h3,
 
 
 
-.btn-reserva:hover {
-
-    transform: translateY(-3px);
-
-    box-shadow:
-        0 12px 25px rgba(0,0,0,.2);
-}
-
-
 .fale-direto {
 
     margin-top: 30px;
@@ -1636,14 +1496,6 @@ footer p {
 
     transition: .3s;
 }
-
-
-.whatsapp-flutuante:hover {
-
-    transform: scale(1.08);
-
-}
-
 
 
 /* =========================================================
@@ -1832,6 +1684,13 @@ footer p {
 
     }
 
+
+    .beneficios-track {
+
+        animation: none;
+
+    }
+
 }
 
 /* ==================================================
@@ -1862,12 +1721,6 @@ footer p {
 }
 
 
-.estrutura-card:hover {
-    transform: translateY(-6px);
-
-    box-shadow:
-        0 18px 40px rgba(0, 0, 0, 0.10);
-}
 
 
 /* ÍCONE */
@@ -2001,10 +1854,6 @@ footer p {
 }
 
 
-.estrutura-link:hover {
-    color: white;
-    gap: 13px;
-}
 
 
 .estrutura-link .material-symbols-outlined {
@@ -2093,12 +1942,6 @@ footer p {
 }
 
 
-.pacote:hover {
-    transform: translateY(-7px);
-
-    box-shadow:
-        0 25px 50px rgba(0, 0, 0, 0.20);
-}
 
 
 /* ==================================================
@@ -2258,15 +2101,6 @@ footer p {
 }
 
 
-.btn-pacote:hover {
-    background: #455926;
-    color: #ffffff;
-
-    transform: translateY(-2px);
-
-    box-shadow:
-        0 8px 20px rgba(0, 0, 0, 0.15);
-}
 
 
 /* ==================================================
@@ -2280,9 +2114,6 @@ footer p {
 }
 
 
-.pacote.destaque:hover {
-    transform: translateY(-10px);
-}
 
 
 /* ==================================================
@@ -2316,9 +2147,6 @@ footer p {
 }
 
 
-.btn-pacote-destaque:hover {
-    background: #263817;
-}
 
 
 /* ==================================================
@@ -2404,11 +2232,6 @@ footer p {
     }
 
 
-    .pacote.destaque:hover {
-        transform: translateY(-7px);
-    }
-
-
     .preco strong {
         font-size: 32px;
     }
@@ -2427,6 +2250,209 @@ footer p {
         margin-top: 35px;
 
         padding: 18px;
+    }
+
+}
+
+
+/* ==================================================
+   CARROSSEL DE PACOTES
+   (scroll nativo com scroll-snap — sem Bootstrap JS,
+   pra herdar o toque/inércia real do navegador)
+================================================== */
+
+.pacotes-carrossel {
+    position: relative;
+}
+
+
+/* TRILHO — quem rola de verdade */
+
+#carouselPacotes .pacotes-trilho {
+    display: flex;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+#carouselPacotes .pacotes-trilho::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* CADA SLIDE OCUPA A LARGURA TOTAL DO TRILHO
+   E TRAVA (SNAP) NO CENTRO */
+
+#carouselPacotes .pacotes-slide {
+    flex: 0 0 100%;
+
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+}
+
+
+/* SETAS */
+
+#carouselPacotes .carousel-control-prev,
+#carouselPacotes .carousel-control-next {
+    width: 60px;
+    opacity: 1;
+}
+
+#carouselPacotes .carousel-control-prev-icon,
+#carouselPacotes .carousel-control-next-icon {
+    width: 42px;
+    height: 42px;
+
+    background-color: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .25);
+
+    border-radius: 50%;
+    background-size: 45%;
+
+    transition: background-color .25s ease, opacity .25s ease;
+}
+
+#carouselPacotes .carousel-control-prev:disabled,
+#carouselPacotes .carousel-control-next:disabled {
+    cursor: default;
+}
+
+#carouselPacotes .carousel-control-prev:disabled .carousel-control-prev-icon,
+#carouselPacotes .carousel-control-next:disabled .carousel-control-next-icon {
+    opacity: .35;
+}
+
+
+/* INDICADORES — em fluxo normal, abaixo do card,
+   para nunca sobrepor o botão "Reservar agora" */
+
+#carouselPacotes .carousel-indicators {
+    position: static;
+
+    margin: 26px 0 0;
+    padding: 0;
+
+    display: flex;
+    justify-content: center;
+}
+
+#carouselPacotes .carousel-indicators button {
+    width: 7px;
+    height: 7px;
+
+    margin: 0 4px;
+
+    border: 0;
+    border-radius: 50%;
+
+    opacity: .4;
+
+    transition: opacity .25s ease, width .25s ease;
+}
+
+#carouselPacotes .carousel-indicators button.active {
+    width: 20px;
+    border-radius: 4px;
+
+    opacity: 1;
+}
+
+
+/* ==================================================
+   MOBILE
+================================================== */
+
+@media (max-width: 767px) {
+
+    #carouselPacotes .carousel-control-prev,
+    #carouselPacotes .carousel-control-next {
+        width: 46px;
+    }
+
+    #carouselPacotes .carousel-control-prev-icon,
+    #carouselPacotes .carousel-control-next-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    #carouselPacotes .carousel-indicators {
+        margin-top: 20px;
+    }
+
+}
+
+
+/* ==================================================
+   EFEITOS DE HOVER
+   (somente em dispositivos com mouse real —
+   evita o "hover preso" ao tocar na tela)
+================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .btn-principal:hover,
+    .btn-whatsapp:hover {
+        transform: translateY(-3px);
+    }
+
+    .rede:hover {
+        background: var(--verde);
+        color: white;
+        transform: translateY(-3px);
+    }
+
+    .btn-reserva:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, .2);
+    }
+
+    .whatsapp-flutuante:hover {
+        transform: scale(1.08);
+    }
+
+    .estrutura-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.10);
+    }
+
+    .estrutura-link:hover {
+        color: white;
+        gap: 13px;
+    }
+
+    .pacote:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.20);
+    }
+
+    .pacote.destaque:hover {
+        transform: translateY(-10px);
+    }
+
+    .btn-pacote:hover {
+        background: #455926;
+        color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-pacote-destaque:hover {
+        background: #263817;
+    }
+
+    #carouselPacotes .carousel-control-prev:not(:disabled):hover .carousel-control-prev-icon,
+    #carouselPacotes .carousel-control-next:not(:disabled):hover .carousel-control-next-icon {
+        background-color: rgba(255, 255, 255, .22);
     }
 
 }
